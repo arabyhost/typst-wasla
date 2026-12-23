@@ -1,0 +1,6 @@
+to-ascii("a..b")	a part of it is empty
+to-ascii("موقع مصر.com")	it holds ` `
+to-ascii("-موقع.com")	starts or ends with a hyphen
+to-ascii("ابجدهوزحطيكلمنسعفصقرشتثخذضظغابجدهوزحطيكلمنسعفصقرشتثخذضظغابجدهوز.com")	is too long
+idn-link("موقع.مصر", show-as: "arabic")	`show-as` is
+idn-url("mailto:info")	is not an email address

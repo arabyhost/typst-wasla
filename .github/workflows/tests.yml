@@ -1,0 +1,35 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '40 5 3 * *'
+permissions:
+  contents: read
+jobs:
+  typst:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        typst: ['0.14.0', '0.14.2', '0.15.1']
+    name: Typst ${{ matrix.typst }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Typst and the readers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "v${{ matrix.typst }}" -R typst/typst -p 'typst-x86_64-unknown-linux-musl.tar.xz' -O - | tar xJ --strip-components=1 -C /usr/local/bin --wildcards '*/typst'
+          sudo apt-get install -y -qq python3-pypdf > /dev/null
+      - run: bash tests/run.sh
+  universe:
+    runs-on: ubuntu-latest
+    name: Check of Typst Universe
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          to=registry/preview/wasla/$(sed -n 's/^version = "\(.*\)"/\1/p' typst.toml)
+          mkdir -p "$to" && cp -r typst.toml LICENSE README.md src docs "$to/"
+          docker run --rm -v "$PWD/registry:/data" ghcr.io/typst/package-check:0.8.0 check --package-path=/data "@preview/wasla:$(basename "$to")"
