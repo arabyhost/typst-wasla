@@ -74,6 +74,13 @@ space, a hyphen at the end of a part, or a part longer than 63 letters.
 Every registry decides which letters it sells, so a name that converts may still be one
 that nobody can register. The package does not look names up.
 
+## Other packages
+
+[lure](https://typst.app/universe/package/lure) reads and normalizes any web address after
+the WHATWG standard, names in other scripts included, with a WebAssembly plugin. This
+package is smaller and is about such names: email addresses, one name alone in either
+direction, both forms side by side for print, and the rule for links that are there already.
+
 ## Tests
 
 The results are compared with the Punycode of Python for 400 names made at random, and the
