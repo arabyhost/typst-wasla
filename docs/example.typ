@@ -1,4 +1,4 @@
-#import "/src/lib.typ": idn-url
+#import "@preview/wasla:0.1.0": idn-url
 #set page(width: 15cm, height: auto, margin: (x: 0.9cm, y: 0.8cm), fill: white)
 #set text(font: ("Noto Sans", "Noto Sans Arabic"), size: 11pt, fill: rgb("#17322b"))
 #let row(typed, note) = (
@@ -8,7 +8,7 @@
 #grid(
   columns: (auto, 1fr),
   column-gutter: 1cm,
-  row-gutter: 0.55cm,
+  inset: (x, y) => (top: if y == 0 { 0pt } else { 0.42cm }, bottom: if y == 2 { 0pt } else { 0.42cm }),
   align: (right + horizon, left + horizon),
   ..row("موقع.مصر", [Arabic]),
   grid.hline(stroke: 0.4pt + rgb("#c9d8d3")),

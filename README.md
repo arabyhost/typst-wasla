@@ -11,6 +11,8 @@ Our site is #idn-link("موقع.مصر"), and our address is #idn-link("info@م�
 
 ![Three addresses in Arabic, German and Russian, each with the ASCII form its link holds](docs/example.png)
 
+The [source of this picture](docs/example.typ).
+
 A link in a PDF can hold ASCII only. A name such as `موقع.مصر` has to be written there as
 `xn--4gbrim.xn--wgbh1c`, which is its Punycode, and the rest of the address as `%XX`. The
 package shows the address as people write it and puts the ASCII form in the link. It is
